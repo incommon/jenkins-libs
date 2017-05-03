@@ -9,8 +9,16 @@ class DockerBuild implements Serializable {
     this.config = config
   }
   
-  def tag() {
+  def envDebug() {
     env.getEnvironment().toString()
+  }
+  
+  def tag() {
+    if(env.BRANCH_NAME == "master"){
+      "latest"
+    }else{
+      env.BRANCH_NAME
+    }
   }
   
   def imagename() {
