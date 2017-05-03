@@ -28,7 +28,7 @@ class DockerBuild implements Serializable {
   def maintainer() {
     def m = readCommonBash('maintainer')
     if(m == null){
-      throw "Maintainer must be defined in common.bash"
+      throw new RuntimeException("Maintainer must be defined in common.bash")
     }else{
       m
     }
