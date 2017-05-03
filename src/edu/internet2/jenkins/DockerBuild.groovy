@@ -3,7 +3,11 @@ package edu.internet2.jenkins;
 class DockerBuild implements Serializable {
   def steps
   def env
-  DockerBuild(env){ this.env = env }
+  def config
+  DockerBuild(env, config){ 
+    this.env = env
+    this.config = config
+  }
   
   def tag() {
     'latest'
@@ -18,7 +22,7 @@ class DockerBuild implements Serializable {
   }
   
   def readCommonBash(String key = 'maintainer') {
-    def matcher = readFile('common.bash') =~ (key + '="(.+)"')
+    def matcher = config =~ (key + '="(.+)"')
     matcher ? matcher[0][1] : 'null'
   }
   
