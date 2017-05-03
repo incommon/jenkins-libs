@@ -26,12 +26,18 @@ class DockerBuild implements Serializable {
   }
   
   def maintainer() {
-    readCommonBash('maintainer')
+    def m = readCommonBash('maintainer')
+    if(m == null){
+      throw "Maintainer must be defined in common.bash"
+    }else{
+      m
+    }
+    
   }
   
   def readCommonBash(String key = 'maintainer') {
     def matcher = config =~ (key + '="(.+)"')
-    matcher ? matcher[0][1] : 'null'
+    matcher ? matcher[0][1] : null
   }
   
   def build(args){
