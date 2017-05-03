@@ -10,7 +10,7 @@ class DockerBuild implements Serializable {
   }
   
   def tag() {
-    'latest'
+    env.toString()
   }
   
   def imagename() {
