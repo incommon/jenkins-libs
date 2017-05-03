@@ -1,6 +1,6 @@
 package edu.internet2.jenkins;
 
-class DockerBuild {
+class DockerBuild implements Serializable {
   def steps
   def env
   DockerBuild(env){ this.env = env }
