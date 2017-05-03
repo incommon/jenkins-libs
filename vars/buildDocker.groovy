@@ -5,4 +5,5 @@ def call(env){
   echo build.maintainer()
   echo build.imagename()
   echo build.tag()
+  build
 }
