@@ -1,15 +1,17 @@
 package edu.internet2.jenkins;
 
 class DockerBuild implements Serializable {
-  def steps
+  def script
   def env
   def config
-  DockerBuild(env, config){ 
+  DockerBuild(script, env, config){ 
+    this.script = script
     this.env = env
     this.config = config
   }
   
   def envDebug() {
+    script.echo "this works"
     env.getEnvironment().toString()
   }
   
