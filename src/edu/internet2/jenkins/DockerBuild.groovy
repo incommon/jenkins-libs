@@ -1,4 +1,4 @@
-package edu.internet2;
+package edu.internet2.jenkins;
 
 class DockerBuild {
   def steps
