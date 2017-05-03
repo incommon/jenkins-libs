@@ -1,4 +1,4 @@
-class internet2 implements Serializable {
+class i2 implements Serializable {
 
   def maintainer() {
     "tier"
