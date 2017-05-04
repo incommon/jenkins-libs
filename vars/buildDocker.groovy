@@ -4,7 +4,7 @@ def call(env){
   
   def content = readFile 'common.bash'
 
-  Properties properties = new Properties
+  Properties properties = new Properties()
   InputStream is = new ByteArrayInputStream(content.getBytes());
   properties.load(is)
   
