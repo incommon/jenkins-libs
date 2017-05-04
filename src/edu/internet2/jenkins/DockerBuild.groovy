@@ -3,11 +3,11 @@ package edu.internet2.jenkins;
 class DockerBuild implements Serializable {
   def script
   def env
-  def config
-  DockerBuild(script, env, config){ 
+  def properties
+  DockerBuild(script, env, properties){ 
     this.script = script
     this.env = env
-    this.config = config
+    this.properties = properties
   }
   
   def envDebug() {
@@ -38,8 +38,7 @@ class DockerBuild implements Serializable {
   }
   
   def readCommonBash(String key = 'maintainer') {
-    def matcher = config =~ (key + '="(.+)"')
-    matcher ? matcher[0][1] : null
+    properties.get(key)
   }
   
   def build(args){
