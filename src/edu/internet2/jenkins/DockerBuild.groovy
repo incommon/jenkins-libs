@@ -23,6 +23,10 @@ class DockerBuild implements Serializable {
     }
   }
   
+  def fullImageName() {
+    
+  }
+  
   def imagename() {
     readCommonBash('imagename')
   }
@@ -38,7 +42,7 @@ class DockerBuild implements Serializable {
   }
   
   def readCommonBash(String key = 'maintainer') {
-    properties.get(key)
+    properties.get(key).replaceAll("^\"|\"$", "")
   }
   
   def build(args){
